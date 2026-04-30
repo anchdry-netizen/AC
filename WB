@@ -1,0 +1,184 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { CheckCircle, Shield, TrendingUp, FileText, Briefcase, Upload } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function AccountingWebsite() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = () => {
+    // Mock secure login (replace with real auth like Clerk/Auth0/Firebase)
+    if (email && password) {
+      setIsLoggedIn(true);
+    }
+  };
+
+  if (isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-slate-50 p-10">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl font-semibold">Client Portal</h1>
+          <p className="text-slate-600 mt-2">
+            Secure document upload and financial tools for clients of Winterburn Accounting Services
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-6 mt-10">
+            <Card>
+              <CardContent className="p-6">
+                <h2 className="font-semibold flex items-center gap-2">
+                  <Upload className="w-5 h-5" /> Upload Documents
+                </h2>
+                <p className="text-sm text-slate-500 mt-2">
+                  Upload receipts, invoices, bank statements, and tax documents.
+                </p>
+                <input type="file" className="mt-4" multiple />
+                <Button className="mt-4 w-full">Upload Files</Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <h2 className="font-semibold">QuickBooks Integration</h2>
+                <p className="text-sm text-slate-500 mt-2">
+                  Access your QuickBooks Online account securely.
+                </p>
+                <Button className="mt-4 w-full">
+                  Open QuickBooks
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Button
+            className="mt-10"
+            variant="outline"
+            onClick={() => setIsLoggedIn(false)}
+          >
+            Logout
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-slate-800">
+      {/* NAVBAR */}
+      <div className="flex items-center justify-between px-8 py-5 border-b">
+        <div className="text-xl font-semibold tracking-wide">
+          Winterburn Accounting Services
+        </div>
+        <div className="hidden md:flex gap-6 text-sm text-slate-600">
+          <a href="#services">Services</a>
+          <a href="#industries">Industries</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <Button onClick={() => setIsLoggedIn(true)}>
+          Client Login
+        </Button>
+      </div>
+
+      {/* HERO */}
+      <div className="bg-slate-950 text-white px-8 py-24 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-4xl md:text-6xl font-semibold leading-tight max-w-4xl mx-auto"
+        >
+          Strategic Accounting & Advisory Services for Growing Businesses
+        </motion.h1>
+        <p className="mt-6 text-slate-300 max-w-2xl mx-auto">
+          Precision-driven bookkeeping, tax compliance, and financial clarity for business owners who expect more than just numbers.
+        </p>
+        <div className="mt-8 flex justify-center gap-4">
+          <Button>Schedule a Consultation</Button>
+          <Button variant="outline">Our Services</Button>
+        </div>
+      </div>
+
+      {/* TRUST STRIP */}
+      <div className="grid md:grid-cols-3 text-center border-b">
+        {[
+          "CPA-Level Expertise",
+          "Secure Client Portal",
+          "Cloud Accounting Ready"
+        ].map((item, i) => (
+          <div key={i} className="p-6 text-slate-600 font-medium">
+            {item}
+          </div>
+        ))}
+      </div>
+
+      {/* SERVICES */}
+      <div id="services" className="px-8 py-20 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-semibold text-center">Core Services</h2>
+
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
+          <Card>
+            <CardContent className="p-6">
+              <FileText className="w-6 h-6 mb-3" />
+              <h3 className="font-semibold">Bookkeeping & Reporting</h3>
+              <p className="text-sm text-slate-500 mt-2">
+                Accurate monthly financial statements and reconciliations.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-6">
+              <Shield className="w-6 h-6 mb-3" />
+              <h3 className="font-semibold">Tax Compliance</h3>
+              <p className="text-sm text-slate-500 mt-2">
+                Corporate and personal tax filing with regulatory precision.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-6">
+              <TrendingUp className="w-6 h-6 mb-3" />
+              <h3 className="font-semibold">Financial Advisory</h3>
+              <p className="text-sm text-slate-500 mt-2">
+                Strategic insights to support growth and profitability.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* ABOUT */}
+      <div id="about" className="px-8 py-20 max-w-4xl mx-auto text-center">
+        <h2 className="text-3xl font-semibold">About Winterburn Accounting Services</h2>
+        <p className="mt-6 text-slate-600 leading-relaxed">
+          We provide disciplined, compliance-focused accounting services designed for business owners who value accuracy, structure, and long-term financial clarity.
+        </p>
+      </div>
+
+      {/* CTA */}
+      <div className="bg-slate-900 text-white text-center px-8 py-20">
+        <h2 className="text-3xl font-semibold">Ready to Strengthen Your Financial Systems?</h2>
+        <Button className="mt-6">Book Consultation</Button>
+      </div>
+
+      {/* CONTACT */}
+      <div id="contact" className="px-8 py-20 max-w-2xl mx-auto">
+        <h2 className="text-3xl font-semibold text-center">Contact</h2>
+        <div className="mt-8 space-y-4">
+          <input className="w-full border p-3" placeholder="Full Name" />
+          <input className="w-full border p-3" placeholder="Email" />
+          <textarea className="w-full border p-3" placeholder="How can we help?" />
+          <Button className="w-full">Send Inquiry</Button>
+        </div>
+      </div>
+
+      {/* FOOTER */}
+      <div className="border-t text-center p-6 text-sm text-slate-500">
+        © {new Date().getFullYear()} Winterburn Accounting Services. All rights reserved.
+      </div>
+    </div>
+  );
+}
